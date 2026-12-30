@@ -1,17 +1,20 @@
 class Solution {
     public String kthDistinct(String[] arr, int k) {
-       List<String> dist=new ArrayList<>();
-       Set<String> set=new HashSet<>();
+        Map<String, Integer> map = new HashMap<>();
 
-       for(String s:arr){
-        if(set.contains(s)){
-            dist.remove(s);
-        }else{
-            dist.add(s);
+        for (String s : arr) {
+            map.put(s, map.getOrDefault(s, 0) + 1);
         }
-        set.add(s);
-       } 
 
-       return dist.size()<k ? "":dist.get(k-1);
+        for (String s : arr) {
+            if (map.get(s) == 1) {
+                k--;
+            }
+            if (k == 0) {
+                return s;
+            }
+        }
+
+        return "";
     }
 }
